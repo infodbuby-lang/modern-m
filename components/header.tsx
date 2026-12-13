@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LeadButton } from "@/components/lead-button";
-
 const menuServices = [
   { href: "/osveshenie", title: "Освещение" },
   { href: "/electromontazh", title: "Электромонтаж" },
@@ -20,7 +19,7 @@ const links = [
   { href: "/contacts", label: "Контакты" },
 ];
 
-const pill = "inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-white";
+const pill = "inline-flex h-10 items-center justify-center rounded-[20px] px-4 text-[14px] leading-[19.6px] font-semibold text-white";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -29,15 +28,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#f3f1f6] bg-white">
       <div>
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-            <img src="/media/logo-mark.webp" alt="" className="h-10 w-10 rounded-md object-cover" />
-            <span className="text-lg font-semibold tracking-tight text-[#1b1430]">МодернМонтаж</span>
+        <div className="flex h-20 w-full items-center justify-between gap-6 px-10">
+          <Link href="/" className="flex h-[49px] items-center gap-2" onClick={() => setOpen(false)}>
+            <img src="/media/logo-mark.webp" alt="" className="h-[49px] w-[49px] object-cover" />
+            <span className="text-[22px] leading-none font-semibold tracking-tight text-[#1b1430]">МодернМонтаж</span>
           </Link>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Основное меню">
-            <Link href="/" className="text-sm text-[#270d47]">Главная</Link>
+            <Link href="/" className="text-[16px] font-semibold text-[#270d47]">Главная</Link>
             <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
-              <Link href="/vse-uslugi" className="inline-flex items-center gap-1 text-sm text-[#270d47]">
+              <Link href="/vse-uslugi" className="inline-flex items-center gap-1 text-[16px] font-semibold text-[#270d47]">
                 Услуги <span aria-hidden className="text-[10px]">▼</span>
               </Link>
               {servicesOpen ? (
@@ -53,14 +52,14 @@ export function Header() {
               ) : null}
             </div>
             {links.map((item) => (
-              <Link key={item.href} href={item.href} className="text-sm text-[#270d47]">
+              <Link key={item.href} href={item.href} className="text-[16px] font-semibold text-[#270d47]">
                 {item.label}
               </Link>
             ))}
           </nav>
           <div className="hidden items-center gap-2 lg:flex">
-            <LeadButton kind="consult" className={`${pill} bg-[#fd4639]`}>Обратный звонок</LeadButton>
-            <LeadButton kind="tender" className={`${pill} bg-[#252dff]`}>Пригласить на конкурс</LeadButton>
+            <LeadButton kind="consult" className={`${pill} min-w-[172px] bg-[#fd4639]`}>Обратный звонок</LeadButton>
+            <LeadButton kind="tender" className={`${pill} min-w-[206px] bg-[#252dff]`}>Пригласить на конкурс</LeadButton>
           </div>
           <button
             type="button"

@@ -6,13 +6,15 @@ export function HomeCarousel({
   images,
   fit = "cover",
   imageClass,
+  columns = 3,
 }: {
   images: { src: string; alt: string }[];
   fit?: "cover" | "contain";
   imageClass?: string;
+  columns?: number;
 }) {
   const [index, setIndex] = useState(0);
-  const visible = 3;
+  const visible = columns;
   const max = Math.max(0, images.length - 1);
 
   function shift(step: number) {
@@ -31,7 +33,7 @@ export function HomeCarousel({
           →
         </button>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="flex justify-center gap-5 overflow-x-auto">
         {frame.map((image) => (
           <img
             key={`${image.src}-${index}`}
