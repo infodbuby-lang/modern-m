@@ -5,9 +5,11 @@ import { useState } from "react";
 export function HomeCarousel({
   images,
   fit = "cover",
+  imageClass,
 }: {
   images: { src: string; alt: string }[];
   fit?: "cover" | "contain";
+  imageClass?: string;
 }) {
   const [index, setIndex] = useState(0);
   const visible = 3;
@@ -35,7 +37,7 @@ export function HomeCarousel({
             key={`${image.src}-${index}`}
             src={image.src}
             alt={image.alt}
-            className={fit === "contain" ? "h-80 w-full rounded-2xl bg-[#f7f6f8] object-contain p-3" : "h-72 w-full rounded-2xl object-cover"}
+            className={imageClass ?? (fit === "contain" ? "h-80 w-full rounded-2xl bg-[#f7f6f8] object-contain p-3" : "h-[420px] w-full rounded-2xl object-cover")}
           />
         ))}
       </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HomeCarousel } from "@/components/home-carousel";
-import { LeadButton } from "@/components/lead-button";
+import { MessengerWidget } from "@/components/messenger-widget";
 import { catalog, certificates, company, pageMetadata, pages, reasonsHome, reviews } from "@/lib/site";
 
 export const metadata = pageMetadata(pages.home);
@@ -42,33 +42,66 @@ function ReasonIcon({ name }: { name: (typeof reasonIcons)[number] }) {
   return <svg viewBox="0 0 24 24" className="size-8" aria-hidden><ellipse cx="12" cy="8" rx="6" ry="2.4" {...common} /><path d="M6 8v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V8M6 12v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4v-4" {...common} /></svg>;
 }
 
+function x(value: number) {
+  return `${(value / 1200) * 100}%`;
+}
+
+function y(value: number, board: number) {
+  return `${(value / board) * 100}%`;
+}
+
 export default function HomePage() {
   return (
     <div className="bg-white text-[#270d47]">
-      <section className="mx-auto max-w-[1200px] px-4 pt-10 pb-6 text-center">
-        <h1 className="mx-auto max-w-[1100px] text-[34px] leading-[1.12] font-semibold tracking-tight md:text-[64px] md:leading-[1.05]">
-          {pages.home.h1}
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-[15px] md:text-[17px]">
-          Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет
-        </p>
-        <Link href="/vse-uslugi" className="mt-7 inline-flex h-12 items-center rounded-full bg-[#252dff] px-7 text-sm font-medium text-white">
-          Посмотреть наши услуги
-        </Link>
-        <img
-          src="/media/home-hero.webp"
-          alt="Электромонтажник у распределительного щита"
-          className="mx-auto mt-10 aspect-[1040/445] w-full max-w-[1040px] rounded-[28px] object-cover"
-        />
+      <section className="relative mx-auto hidden w-full max-w-[1200px] md:block" style={{ containerType: "inline-size" }}>
+        <div className="relative w-full" style={{ paddingBottom: `${(965 / 1200) * 100}%` }}>
+          <h1
+            className="absolute text-center leading-[1.15] font-semibold"
+            style={{ top: y(30, 965), left: x(25), width: x(1150), fontSize: "5.333cqw" }}
+          >
+            {pages.home.h1}
+          </h1>
+          <p
+            className="absolute text-center"
+            style={{ top: y(206, 965), left: x(233), width: x(733), fontSize: "1.417cqw" }}
+          >
+            Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет
+          </p>
+          <Link
+            href="/vse-uslugi"
+            className="absolute flex items-center justify-center rounded-full bg-[#252dff] font-medium text-white"
+            style={{ top: y(261, 965), left: x(467), width: x(265), height: y(59, 965), fontSize: "1.417cqw" }}
+          >
+            Посмотреть наши услуги
+          </Link>
+          <img
+            src="/media/home-hero.webp"
+            alt="Электромонтажник у распределительного щита"
+            className="absolute rounded-[1.8cqw] object-cover"
+            style={{ top: y(360, 965), left: x(80), width: x(1040), height: y(445, 965) }}
+          />
+          <img
+            src="/media/wire-blue.svg"
+            alt=""
+            className="pointer-events-none absolute z-10 max-w-none"
+            style={{ top: y(751, 965), left: x(357), width: x(763), height: y(129, 965) }}
+          />
+        </div>
       </section>
 
-      <svg viewBox="0 0 1200 70" className="mx-auto h-14 w-full max-w-5xl" aria-hidden>
-        <path d="M40 36C220 8 380 62 620 30s360-28 540 8" fill="none" stroke="#252dff" strokeWidth="14" strokeLinecap="round" />
-      </svg>
+      <section className="mx-auto max-w-[1200px] px-4 pt-8 pb-4 text-center md:hidden">
+        <h1 className="text-[32px] leading-tight font-semibold">{pages.home.h1}</h1>
+        <p className="mt-4 text-[15px]">Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет</p>
+        <Link href="/vse-uslugi" className="mt-5 inline-flex h-12 items-center rounded-full bg-[#252dff] px-6 text-sm font-medium text-white">
+          Посмотреть наши услуги
+        </Link>
+        <img src="/media/home-hero.webp" alt="Электромонтажник у распределительного щита" className="mt-6 w-full rounded-3xl object-cover" />
+        <img src="/media/wire-blue.svg" alt="" className="mt-[-18px] ml-auto w-[70%]" />
+      </section>
 
-      <section className="mx-auto max-w-[1200px] px-4 py-12">
-        <h2 className="text-center text-4xl font-semibold md:text-5xl">Наши услуги</h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-[1200px] px-4 pt-8 pb-4">
+        <h2 className="mb-[60px] text-center text-4xl font-semibold md:mb-[90px] md:text-5xl">Наши услуги</h2>
+        <div className="grid gap-5 md:grid-cols-3">
           {cards.map((item) => (
             <article key={item.href} className="flex flex-col rounded-[28px] bg-[#f3f1fb] p-3 text-center shadow-[0_10px_30px_rgba(39,13,71,0.06)]">
               <img src={item.image} alt={item.alt} className="aspect-[4/3] w-full rounded-[22px] object-cover" />
@@ -80,16 +113,23 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <Link href="/vse-uslugi" className="inline-flex h-12 items-center rounded-full bg-[#252dff] px-8 text-sm font-medium text-white">
             Смотреть все услуги
           </Link>
         </div>
       </section>
 
-      <svg viewBox="0 0 1200 70" className="mx-auto h-14 w-full max-w-5xl" aria-hidden>
-        <path d="M30 28C240 8 420 20 640 40s340 36 530-8" fill="none" stroke="#fd4639" strokeWidth="12" strokeLinecap="round" />
-      </svg>
+      <div className="relative z-10 mx-auto w-full max-w-[1200px]" style={{ containerType: "inline-size" }}>
+        <div className="relative h-[10cqw]">
+          <img
+            src="/media/wire-red.svg"
+            alt=""
+            className="pointer-events-none absolute max-w-none"
+            style={{ left: "-8cqw", top: "-6.58cqw", width: "48cqw", height: "16.58cqw" }}
+          />
+        </div>
+      </div>
 
       <section className="mx-auto max-w-[1100px] px-4 py-12">
         <h2 className="text-center text-3xl font-semibold md:text-5xl">
@@ -112,31 +152,62 @@ export default function HomePage() {
       </section>
 
       <section className="bg-[#270d47] text-white">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-16 md:grid-cols-2">
-          <img src="/media/partner-panel.webp" alt="Электромонтажник у щита с планшетом" className="w-full rounded-[28px] object-cover" />
-          <div>
-            <h2 className="text-3xl leading-tight font-semibold md:text-[42px]">
+        <div className="relative mx-auto hidden w-full max-w-[1200px] md:block" style={{ containerType: "inline-size" }}>
+          <div className="relative w-full" style={{ paddingBottom: `${(755 / 1200) * 100}%` }}>
+            <img
+              src="/media/partner-panel.webp"
+              alt="Электромонтажник у щита с планшетом"
+              className="absolute rounded-[1.6cqw] object-cover"
+              style={{ top: y(100, 755), left: x(30), width: x(555), height: y(555, 755) }}
+            />
+            <h2 className="absolute leading-tight font-semibold" style={{ top: y(146, 755), left: x(615), width: x(555), fontSize: "3.75cqw" }}>
               Модерн Монтаж - ваш надежный партнер по электротехническим услугам в РБ
             </h2>
-            <p className="mt-6 text-white/80">Положитесь на нас!</p>
-            <ul className="mt-4 space-y-3 text-sm">
-              {["Опытные профессионалы", "Гарантия на работы", "Приемлемые цены"].map((item) => (
-                <li key={item} className="flex items-center gap-3">
-                  <span className="flex size-5 items-center justify-center rounded-full border border-white text-xs">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/wearebest" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-[#270d47]">
-                Узнать подробнее
-              </Link>
-              <LeadButton kind="consult" className="inline-flex h-11 items-center rounded-full bg-[#252dff] px-5 text-sm font-medium text-white">
-                Связаться с нами
-              </LeadButton>
-              <a href={`tel:${company.phoneTel}`} className="text-lg font-medium">+375(29)5269503</a>
-            </div>
+            <p className="absolute" style={{ top: y(375, 755), left: x(620), fontSize: "1.417cqw" }}>Положитесь на нас!</p>
+            {[
+              ["Опытные профессионалы", 422],
+              ["Гарантия на работы", 464],
+              ["Приемлемые цены", 506],
+            ].map(([label, top]) => (
+              <p key={label} className="absolute flex items-center gap-[0.8cqw]" style={{ top: y(Number(top), 755), left: x(625), fontSize: "1.417cqw" }}>
+                <span className="flex size-[1.6cqw] items-center justify-center rounded-full border border-white text-[1cqw]">✓</span>
+                {label}
+              </p>
+            ))}
+            <Link
+              href="/wearebest"
+              className="absolute flex items-center justify-center rounded-full bg-white font-medium text-[#270d47]"
+              style={{ top: y(559, 755), left: x(625), width: x(206), height: y(59, 755), fontSize: "1.417cqw" }}
+            >
+              Узнать подробнее
+            </Link>
+            <a
+              href={`tel:${company.phoneTel}`}
+              className="absolute flex items-center justify-center rounded-full bg-[#fd4639] text-white"
+              style={{ top: y(558, 755), left: x(861), width: x(60), height: y(60, 755), fontSize: "1.6cqw" }}
+              aria-label="Позвонить"
+            >
+              ☎
+            </a>
+            <a href={`tel:${company.phoneTel}`} className="absolute" style={{ top: y(560, 755), left: x(931), fontSize: "1.417cqw" }}>
+              Связаться с нами
+            </a>
+            <a href={`tel:${company.phoneTel}`} className="absolute font-medium" style={{ top: y(590, 755), left: x(931), fontSize: "1.417cqw" }}>
+              +375(29)5269503
+            </a>
           </div>
+        </div>
+        <div className="mx-auto grid max-w-[1200px] gap-6 px-4 py-10 md:hidden">
+          <img src="/media/partner-panel.webp" alt="Электромонтажник у щита с планшетом" className="w-full rounded-3xl object-cover" />
+          <h2 className="text-3xl leading-tight font-semibold">Модерн Монтаж - ваш надежный партнер по электротехническим услугам в РБ</h2>
+          <p>Положитесь на нас!</p>
+          <ul className="space-y-2 text-sm">
+            {["Опытные профессионалы", "Гарантия на работы", "Приемлемые цены"].map((item) => (
+              <li key={item}>✓ {item}</li>
+            ))}
+          </ul>
+          <Link href="/wearebest" className="inline-flex h-11 w-fit items-center rounded-full bg-white px-5 text-sm font-medium text-[#270d47]">Узнать подробнее</Link>
+          <a href={`tel:${company.phoneTel}`} className="font-medium">+375(29)5269503</a>
         </div>
       </section>
 
@@ -163,32 +234,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#270d47] text-white">
-        <div className="mx-auto grid max-w-[1100px] items-center gap-6 px-4 py-12 md:grid-cols-[280px_1fr]">
-          <img src="/media/cta-consult.webp" alt="" className="mx-auto w-full max-w-xs" />
-          <div className="text-center md:text-left">
-            <h2 className="text-3xl font-semibold md:text-5xl">Закажите консультацию</h2>
-            <p className="mt-3 text-white/80">Наши технические специалисты с удовольствием проконсультируют вас</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <LeadButton kind="consult" className="inline-flex h-12 items-center rounded-full bg-[#252dff] px-6 text-sm font-medium text-white">
-                Связаться с нами
-              </LeadButton>
-              <a href={`tel:${company.phoneTel}`} className="inline-flex items-center gap-3 text-lg font-medium">
-                <span className="flex size-12 items-center justify-center rounded-full bg-[#fd4639] text-xl">☎</span>
-                +375(29)5269503
-              </a>
-            </div>
+      <section className="relative overflow-hidden bg-[#270d47] text-white">
+        <div className="relative mx-auto hidden w-full max-w-[1200px] md:block" style={{ containerType: "inline-size" }}>
+          <div className="relative w-full" style={{ paddingBottom: `${(518 / 1200) * 100}%` }}>
+            <img
+              src="/media/cta-consult.webp"
+              alt=""
+              className="absolute object-contain"
+              style={{ top: y(99, 518), left: x(30), width: x(416), height: y(416, 518) }}
+            />
+            <h2 className="absolute font-semibold" style={{ top: y(155, 518), left: x(476), width: x(492), fontSize: "3.333cqw" }}>
+              Закажите консультацию
+            </h2>
+            <p className="absolute" style={{ top: y(212, 518), left: x(476), width: x(617), fontSize: "1.417cqw" }}>
+              Наши технические специалисты с удовольствием проконсультируют вас
+            </p>
+            <a
+              href={company.telegram}
+              className="absolute flex items-center justify-center rounded-full bg-[#252dff] font-medium"
+              style={{ top: y(260, 518), left: x(476), width: x(210), height: y(52, 518), fontSize: "1.417cqw" }}
+            >
+              Связаться с нами
+            </a>
+            <a
+              href={`tel:${company.phoneTel}`}
+              className="absolute flex items-center justify-center rounded-full bg-[#fd4639]"
+              style={{ top: y(259, 518), left: x(706), width: x(60), height: y(60, 518) }}
+              aria-label="Позвонить"
+            >
+              ☎
+            </a>
+            <a href={`tel:${company.phoneTel}`} className="absolute font-medium" style={{ top: y(275, 518), left: x(780), fontSize: "2cqw" }}>
+              +375(29)5269503
+            </a>
+            <img
+              src="/media/wire-white.svg"
+              alt=""
+              className="pointer-events-none absolute max-w-none"
+              style={{ top: y(330, 518), left: x(736), width: x(464), height: y(188, 518) }}
+            />
           </div>
+        </div>
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-4 py-10 md:hidden">
+          <img src="/media/cta-consult.webp" alt="" className="w-56" />
+          <h2 className="text-3xl font-semibold">Закажите консультацию</h2>
+          <p>Наши технические специалисты с удовольствием проконсультируют вас</p>
+          <a href={company.telegram} className="inline-flex h-11 w-fit items-center rounded-full bg-[#252dff] px-5 text-sm font-medium">Связаться с нами</a>
+          <a href={`tel:${company.phoneTel}`} className="text-xl font-medium">+375(29)5269503</a>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto flex max-w-[720px] flex-col items-center justify-center gap-6 px-4 py-10 sm:flex-row sm:gap-16">
-          <a href={company.telegram} className="text-center text-sm font-medium text-[#270d47]">Написать в Telegram</a>
-          <LeadButton kind="consult" className="text-sm font-medium text-[#270d47]">Консультация</LeadButton>
-          <a href={company.viber} className="text-center text-sm font-medium text-[#270d47]">Написать в Viber</a>
+      <section className="bg-[#f5f4f5]">
+        <div className="mx-auto flex max-w-[760px] items-center justify-center gap-4 px-4 py-4">
+          <a href="https://www.instagram.com/modernmontazh/" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex size-14 items-center justify-center rounded-md bg-[#f00075] text-white">
+            <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="currentColor" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm8.2 1.8H7.8A3 3 0 0 0 4.8 7.8v8.4a3 3 0 0 0 3 3h8.4a3 3 0 0 0 3-3V7.8a3 3 0 0 0-3-3ZM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 1.6A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8Zm4.35-2.55a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9Z" /></svg>
+          </a>
+          <a href="https://t.me/vlad_grune" target="_blank" rel="noreferrer" aria-label="Telegram" className="flex size-14 items-center justify-center rounded-md bg-[#1d98dc] text-white">
+            <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="currentColor" d="M19.5 5.2 4.7 10.8c-1 .4-1 1 .1 1.3l3.8 1.2 1.5 4.6c.2.5.1.7.6.7.3 0 .5-.1.7-.4l2.1-2 3.8 2.8c.7.4 1.2.2 1.4-.6l2.5-11.8c.3-1.1-.4-1.6-1.2-1.4Z" /></svg>
+          </a>
+          <a href="https://www.tiktok.com/@modernmontazh?_r=1" target="_blank" rel="noreferrer" aria-label="TikTok" className="flex size-14 items-center justify-center rounded-md bg-black text-white">
+            <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="currentColor" d="M14 3c.4 2.6 1.8 4.4 4.2 4.8v2.6c-1.4 0-2.7-.4-3.9-1.2v6.4c0 3.4-2.6 6.2-6.2 6.2S2.2 19 2.2 15.6 4.8 9.4 8.4 9.4c.4 0 .8 0 1.2.1v2.7a3.4 3.4 0 0 0-1.2-.2 3.4 3.4 0 1 0 3.4 3.4V3H14Z" /></svg>
+          </a>
         </div>
       </section>
+      <MessengerWidget />
     </div>
   );
 }

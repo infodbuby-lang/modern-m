@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-3">
-            <img src="/media/logo-mark.webp" alt="" className="h-12 w-12 rounded-md object-cover" />
+            <img src="/media/logo-footer.webp" alt="" className="h-24 w-auto" />
             <span className="text-xl font-semibold">МодернМонтаж</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm text-[#5c5470]">Современные электротехнические решения</p>
