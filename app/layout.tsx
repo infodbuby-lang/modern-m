@@ -36,7 +36,7 @@ const organization = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className={`${manrope.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#f6f5f8] text-[#1b1430]">
+      <body className="min-h-full bg-white text-[#1b1430]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <Header />
         <main>{children}</main>
