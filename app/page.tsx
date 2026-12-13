@@ -187,7 +187,7 @@ export default function HomePage() {
               style={{ top: y(558, 755), left: x(861), width: x(60), height: y(60, 755), fontSize: "1.6cqw" }}
               aria-label="Позвонить"
             >
-              ☎
+              <img src="/media/icons/phone-handset.svg" alt="" className="h-[53%] w-[53%]" />
             </a>
             <a href={`tel:${company.phoneTel}`} className="absolute" style={{ top: y(560, 755), left: x(931), fontSize: "1.417cqw" }}>
               Связаться с нами
@@ -263,7 +263,7 @@ export default function HomePage() {
               style={{ top: y(259, 518), left: x(706), width: x(60), height: y(60, 518) }}
               aria-label="Позвонить"
             >
-              ☎
+              <img src="/media/icons/phone-handset.svg" alt="" className="h-[53%] w-[53%]" />
             </a>
             <a href={`tel:${company.phoneTel}`} className="absolute font-medium" style={{ top: y(275, 518), left: x(780), fontSize: "2cqw" }}>
               +375(29)5269503
