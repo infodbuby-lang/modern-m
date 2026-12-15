@@ -1,6 +1,7 @@
 import { splitArticle } from "@/lib/article";
 
-export function Article({ blocks }: { blocks: string[] }) {
+export function Article({ blocks, large = false }: { blocks: string[]; large?: boolean }) {
+  const text = large ? "text-[20px] leading-[31px] text-black" : "text-[15px] leading-7 text-[#2a2140]";
   return (
     <div className="space-y-8">
       {blocks.map((block) => (
@@ -10,11 +11,7 @@ export function Article({ blocks }: { blocks: string[] }) {
             return (
               <p
                 key={paragraph.slice(0, 80)}
-                className={
-                  list
-                    ? "border-l-2 border-[#262eff] pl-3 text-[15px] leading-7 text-[#2a2140]"
-                    : "text-[15px] leading-7 text-[#2a2140]"
-                }
+                className={list ? `border-l-2 border-[#262eff] pl-3 ${text}` : text}
               >
                 {paragraph}
               </p>

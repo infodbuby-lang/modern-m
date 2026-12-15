@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HomeCarousel } from "@/components/home-carousel";
-import { MessengerWidget } from "@/components/messenger-widget";
 import { catalog, certificates, company, pageMetadata, pages, reasonsHome, reviews } from "@/lib/site";
 
 export const metadata = pageMetadata(pages.home);
@@ -298,7 +297,6 @@ export default function HomePage() {
           </a>
         </div>
       </section>
-      <MessengerWidget />
     </div>
   );
 }
