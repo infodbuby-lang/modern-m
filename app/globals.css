@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-tilda);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -50,7 +50,7 @@
 
 :root {
   --background: #f6f5f8;
-  --foreground: #1b1430;
+  --foreground: #270d47;
   --card: #ffffff;
   --card-foreground: #1b1430;
   --popover: #ffffff;
@@ -126,5 +126,80 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+.service-card {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s linear, box-shadow 0.2s linear;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.btn-shine:hover {
+  box-shadow: 0 10px 20px rgba(0, 11, 48, 0.25);
+}
+
+.btn-shine-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 100%;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4));
+  transform: skewX(-45deg) translateX(-85px);
+  animation: btn-flash 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes btn-flash {
+  0% {
+    transform: skewX(-45deg) translateX(-85px);
+  }
+  20% {
+    transform: skewX(-45deg) translateX(420px);
+  }
+  100% {
+    transform: skewX(-45deg) translateX(420px);
+  }
+}
+
+.appear {
+  animation: appear-zoom 1s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 25%;
+}
+
+@keyframes appear-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .btn-shine {
+    transition: none;
+  }
+  .service-card:hover {
+    transform: none;
+  }
+  .btn-shine-bar,
+  .appear {
+    animation: none;
   }
 }

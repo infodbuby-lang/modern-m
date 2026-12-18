@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MessengerWidget } from "@/components/messenger-widget";
 import { company, SITE } from "@/lib/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-manrope",
+const tildaSans = localFont({
+  src: "./fonts/TildaSans-VF.woff2",
+  variable: "--font-tilda",
+  weight: "250 1000",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -36,8 +38,8 @@ const organization = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${manrope.variable} h-full antialiased`}>
-      <body className="min-h-full bg-white text-[#1b1430]">
+    <html lang="ru" className={`${tildaSans.variable} h-full antialiased`}>
+      <body className="min-h-full bg-white text-[#270d47]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <Header />
         <main>{children}</main>

@@ -10,36 +10,18 @@ const cards = [
   { ...catalog[2], image: "/media/card-ev.webp", alt: "Зарядные станции для электромобилей" },
 ];
 
-const works = [
-  { src: "/media/work-214.webp", alt: "Выполненная электромонтажная работа" },
-  { src: "/media/work-215.webp", alt: "Выполненная электромонтажная работа" },
-  { src: "/media/work-213.webp", alt: "Выполненная электромонтажная работа" },
-  { src: "/media/work-220.webp", alt: "Выполненная электромонтажная работа" },
+const works = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+  src: `/media/works/${String(n).padStart(2, "0")}.webp`,
+  alt: "Выполненная электромонтажная работа",
+}));
+
+const reasonIcons = [
+  "watch_clock_time",
+  "key_full_construction",
+  "site_code_coding",
+  "4wed_heart",
+  "coins_money_benefit_cost",
 ];
-
-const reasonIcons = ["clock", "key", "code", "heart", "coins"] as const;
-
-function ReasonIcon({ name }: { name: (typeof reasonIcons)[number] }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (name === "clock") {
-    return <svg viewBox="0 0 24 24" className="size-10" aria-hidden><circle cx="12" cy="12" r="8" {...common} /><path d="M12 8v4l2.5 2" {...common} /></svg>;
-  }
-  if (name === "key") {
-    return <svg viewBox="0 0 24 24" className="size-10" aria-hidden><circle cx="8" cy="14" r="3.2" {...common} /><path d="M11 14h9l-2 2 2 2" {...common} /></svg>;
-  }
-  if (name === "code") {
-    return (
-      <svg viewBox="0 0 24 24" className="size-10" aria-hidden>
-        <rect x="4" y="5" width="16" height="14" rx="2" {...common} />
-        <path d="m9 10-2 2 2 2M15 10l2 2-2 2M13 9l-2 6" {...common} />
-      </svg>
-    );
-  }
-  if (name === "heart") {
-    return <svg viewBox="0 0 24 24" className="size-10" aria-hidden><path d="M12 19s-6.5-4.2-6.5-8.2A3.4 3.4 0 0 1 12 8a3.4 3.4 0 0 1 6.5 2.8C18.5 14.8 12 19 12 19Z" {...common} /></svg>;
-  }
-  return <svg viewBox="0 0 24 24" className="size-10" aria-hidden><ellipse cx="12" cy="8" rx="6" ry="2.4" {...common} /><path d="M6 8v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V8M6 12v4c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4v-4" {...common} /></svg>;
-}
 
 function x(value: number) {
   return `${(value / 1200) * 100}%`;
@@ -61,8 +43,8 @@ export default function HomePage() {
             {pages.home.h1}
           </h1>
           <p
-            className="absolute text-center"
-            style={{ top: y(206, 965), left: x(233), width: x(733), fontSize: "1.417cqw" }}
+            className="absolute text-center text-[#523c6c]"
+            style={{ top: y(206, 965), left: x(233), width: x(733), fontSize: "1.417cqw", lineHeight: 1.59 }}
           >
             Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет
           </p>
@@ -90,7 +72,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-[1200px] px-4 pt-8 pb-4 text-center md:hidden">
         <h1 className="text-[32px] leading-tight font-semibold">{pages.home.h1}</h1>
-        <p className="mt-4 text-[15px]">Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет</p>
+        <p className="mt-4 text-[15px] text-[#523c6c]">Опытные специалисты. Полный пакет лицензий. Гарантия на наши работы 10 лет</p>
         <Link href="/vse-uslugi" className="mt-5 inline-flex h-12 items-center rounded-full bg-[#252dff] px-6 text-sm font-medium text-white">
           Посмотреть наши услуги
         </Link>
@@ -102,10 +84,10 @@ export default function HomePage() {
         <h2 className="mb-[60px] text-center text-[32px] leading-none font-bold md:mb-[90px] md:text-[46px] md:leading-[56.58px]">Наши услуги</h2>
         <div className="grid gap-x-10 gap-y-6 md:grid-cols-3">
           {cards.map((item) => (
-            <article key={item.href} className="flex min-h-[425px] flex-col overflow-hidden rounded-[10px] bg-[#f3f1fb] text-center">
+            <article key={item.href} className="service-card flex min-h-[425px] flex-col overflow-hidden rounded-[10px] bg-[#f6f7ff] text-center">
               <img src={item.image} alt={item.alt} className="h-[200px] w-full object-cover" />
-              <h3 className="mt-4 px-5 text-[20px] leading-[27px] font-semibold">{item.title}</h3>
-              <p className="mt-2 px-5 text-[14px] leading-[21.7px] text-[#5c5470]">{item.text}</p>
+              <h3 className="mt-4 px-5 text-[20px] leading-[1.35] font-semibold">{item.title}</h3>
+              <p className="mt-2 px-5 text-[14px] leading-[1.55]">{item.text}</p>
               <Link href={item.href} className="mx-auto mt-4 mb-5 inline-flex h-[45px] w-[130px] items-center justify-center rounded-[32px] bg-[#252dff] text-[14px] font-medium text-white">
                 Подробнее
               </Link>
@@ -113,7 +95,8 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <Link href="/vse-uslugi" className="inline-flex h-[54px] min-w-[239px] items-center justify-center rounded-[32px] bg-[#252dff] px-6 text-[16px] font-semibold text-[#f6f5f8]">
+          <Link href="/vse-uslugi" className="btn-shine appear inline-flex h-[54px] min-w-[239px] items-center justify-center rounded-[32px] bg-[#252dff] px-6 text-[16px] font-semibold text-[#f6f5f8]">
+            <span className="btn-shine-bar" aria-hidden />
             Смотреть все услуги
           </Link>
         </div>
@@ -135,13 +118,13 @@ export default function HomePage() {
           Почему клиенты выбирают нас для электромонтажных работ
         </h2>
         <div className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_560px]">
-          <ul className="space-y-6">
+          <ul>
             {reasonsHome.map((item, index) => (
-              <li key={item.title} className="flex gap-4">
-                <span className="mt-0.5 text-[#270d47]"><ReasonIcon name={reasonIcons[index]} /></span>
+              <li key={item.title} className="mb-[50px] flex gap-[30px] last:mb-0">
+                <img src={`/media/icons/perks/${reasonIcons[index]}.svg`} alt="" className="size-[65px] shrink-0" />
                 <span>
-                  <span className="block text-[20px] leading-[27px] font-semibold">{item.title}</span>
-                  <span className="mt-1 block max-w-[465px] text-[16px] leading-[24.8px] text-[#5c5470]">{item.text}</span>
+                  <span className="block text-[28px] leading-[1.17] font-semibold">{item.title}</span>
+                  <span className="mt-[15px] block max-w-[465px] text-[16px] leading-[1.55]">{item.text}</span>
                 </span>
               </li>
             ))}
@@ -169,29 +152,29 @@ export default function HomePage() {
               ["Приемлемые цены", 506],
             ].map(([label, top]) => (
               <p key={label} className="absolute flex items-center gap-[0.8cqw]" style={{ top: y(Number(top), 755), left: x(625), fontSize: "1.417cqw" }}>
-                <span className="flex size-[1.6cqw] items-center justify-center rounded-full border border-white text-[1cqw]">✓</span>
+                <img src="/media/icons/partner-badge.svg" alt="" className="size-[2cqw] shrink-0" />
                 {label}
               </p>
             ))}
             <Link
               href="/wearebest"
-              className="absolute flex items-center justify-center rounded-full bg-white font-medium text-[#270d47]"
-              style={{ top: y(559, 755), left: x(625), width: x(206), height: y(59, 755), fontSize: "1.417cqw" }}
+              className="appear absolute flex items-center justify-center rounded-full bg-[#252dff] font-medium text-white"
+              style={{ top: y(559, 755), left: x(625), width: x(206), height: y(59, 755), fontSize: "1.417cqw", animationDuration: "0.5s" }}
             >
               Узнать подробнее
             </Link>
             <a
               href={`tel:${company.phoneTel}`}
-              className="absolute flex items-center justify-center rounded-full bg-[#fd4639] text-white"
-              style={{ top: y(558, 755), left: x(861), width: x(60), height: y(60, 755), fontSize: "1.6cqw" }}
+              className="appear absolute flex items-center justify-center rounded-full bg-[#fd4639] text-white"
+              style={{ top: y(558, 755), left: x(861), width: x(60), height: y(60, 755), fontSize: "1.6cqw", animationDuration: "0.5s" }}
               aria-label="Позвонить"
             >
               <img src="/media/icons/phone-handset.svg" alt="" className="h-[53%] w-[53%]" />
             </a>
-            <a href={`tel:${company.phoneTel}`} className="absolute" style={{ top: y(560, 755), left: x(931), fontSize: "1.417cqw" }}>
+            <a href={`tel:${company.phoneTel}`} className="appear absolute" style={{ top: y(560, 755), left: x(931), fontSize: "1.417cqw" }}>
               Связаться с нами
             </a>
-            <a href={`tel:${company.phoneTel}`} className="absolute font-medium" style={{ top: y(590, 755), left: x(931), fontSize: "1.417cqw" }}>
+            <a href={`tel:${company.phoneTel}`} className="appear absolute font-medium" style={{ top: y(590, 755), left: x(931), fontSize: "1.417cqw" }}>
               +375(29)5269503
             </a>
           </div>
@@ -202,7 +185,10 @@ export default function HomePage() {
           <p>Положитесь на нас!</p>
           <ul className="space-y-2 text-sm">
             {["Опытные профессионалы", "Гарантия на работы", "Приемлемые цены"].map((item) => (
-              <li key={item}>✓ {item}</li>
+              <li key={item} className="flex items-center gap-2">
+                <img src="/media/icons/partner-badge.svg" alt="" className="size-6" />
+                {item}
+              </li>
             ))}
           </ul>
           <Link href="/wearebest" className="inline-flex h-11 w-fit items-center rounded-full bg-white px-5 text-sm font-medium text-[#270d47]">Узнать подробнее</Link>
@@ -214,7 +200,8 @@ export default function HomePage() {
         <h2 className="pb-5 text-center text-[32px] leading-[1.2] font-medium md:text-[42px] md:leading-[50.4px]">Наши выполненные работы</h2>
         <HomeCarousel images={works} columns={2} imageClass="h-[500px] w-[500px] max-w-full rounded-[10px] object-cover" />
         <div className="mt-8 text-center">
-          <Link href="/portfolio" className="inline-flex h-[54px] min-w-[243px] items-center justify-center rounded-[32px] bg-[#252dff] px-6 text-[16px] font-semibold text-[#f6f5f8]">
+          <Link href="/portfolio" className="btn-shine appear inline-flex h-[54px] min-w-[243px] items-center justify-center rounded-[32px] bg-[#252dff] px-6 text-[16px] font-semibold text-[#f6f5f8]">
+            <span className="btn-shine-bar" aria-hidden />
             Смотреть портфолио
           </Link>
         </div>

@@ -31,7 +31,7 @@ export function Header() {
         <div className="flex h-20 w-full items-center justify-between gap-6 px-10">
           <Link href="/" className="flex h-[49px] items-center gap-2" onClick={() => setOpen(false)}>
             <img src="/media/logo-mark.webp" alt="" className="h-[49px] w-[49px] object-cover" />
-            <span className="text-[22px] leading-none font-semibold tracking-tight text-[#1b1430]">МодернМонтаж</span>
+            <span className="text-[22px] leading-none font-semibold tracking-tight text-[#270d47]">МодернМонтаж</span>
           </Link>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Основное меню">
             <Link href="/" className="text-[16px] font-semibold text-[#270d47]">Главная</Link>
