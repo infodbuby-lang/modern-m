@@ -196,9 +196,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-5 py-10">
-        <h2 className="pb-5 text-center text-[32px] leading-[1.2] font-medium md:text-[42px] md:leading-[50.4px]">Наши выполненные работы</h2>
-        <HomeCarousel images={works} columns={2} imageClass="h-[500px] w-[500px] max-w-full rounded-[10px] object-cover" />
+      <section className="py-10">
+        <h2 className="mx-auto max-w-[1200px] px-5 pb-5 text-center text-[32px] leading-[1.2] font-medium md:text-[42px] md:leading-[50.4px]">Наши выполненные работы</h2>
+        <HomeCarousel loop images={works} imageClass="h-[420px] w-[78vw] shrink-0 rounded-[10px] object-cover md:h-[460px] md:w-[380px]" />
         <div className="mt-8 text-center">
           <Link href="/portfolio" className="btn-shine appear inline-flex h-[54px] min-w-[243px] items-center justify-center rounded-[32px] bg-[#252dff] px-6 text-[16px] font-semibold text-[#f6f5f8]">
             <span className="btn-shine-bar" aria-hidden />
