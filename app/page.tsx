@@ -276,7 +276,7 @@ export default function HomePage() {
           <a href="https://www.instagram.com/modernmontazh/" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex h-[60px] w-[243px] items-center justify-center rounded-[6px] bg-[#f00075] text-white">
             <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="currentColor" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm8.2 1.8H7.8A3 3 0 0 0 4.8 7.8v8.4a3 3 0 0 0 3 3h8.4a3 3 0 0 0 3-3V7.8a3 3 0 0 0-3-3ZM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 1.6A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8Zm4.35-2.55a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9Z" /></svg>
           </a>
-          <a href="https://t.me/vlad_grune" target="_blank" rel="noreferrer" aria-label="Telegram" className="flex h-[60px] w-[243px] items-center justify-center rounded-[6px] bg-[#1d98dc] text-white">
+          <a href={company.telegram} target="_blank" rel="noreferrer" aria-label="Telegram" className="flex h-[60px] w-[243px] items-center justify-center rounded-[6px] bg-[#1d98dc] text-white">
             <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="currentColor" d="M19.5 5.2 4.7 10.8c-1 .4-1 1 .1 1.3l3.8 1.2 1.5 4.6c.2.5.1.7.6.7.3 0 .5-.1.7-.4l2.1-2 3.8 2.8c.7.4 1.2.2 1.4-.6l2.5-11.8c.3-1.1-.4-1.6-1.2-1.4Z" /></svg>
           </a>
           <a href="https://www.tiktok.com/@modernmontazh?_r=1" target="_blank" rel="noreferrer" aria-label="TikTok" className="flex h-[60px] w-[243px] items-center justify-center rounded-[6px] bg-black text-white">

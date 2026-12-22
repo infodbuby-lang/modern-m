@@ -10,7 +10,7 @@ export const company = {
   email: "info@modernm.by",
   emailAlt: "modernmontazh@mail.ru",
   ceoEmail: "u.hrynevich@modernm.by",
-  telegram: "https://t.me/modernmontazh",
+  telegram: "https://t.me/vlad_grune",
   viber: "viber://chat?number=%2B375295269503",
   addressShort: "Минск, Тимирязева 65А, офис 603",
   address: "г. Минск, ул. Тимирязева 65А, офис 603",
