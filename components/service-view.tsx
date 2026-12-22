@@ -62,7 +62,7 @@ export function ServiceView({ service }: { service: ServicePage }) {
           ))}
         </ol>
         <div className="mt-12 text-center">
-          <LeadButton kind="consult" className="inline-flex h-[60px] min-w-[290px] items-center justify-center rounded-full bg-[#252dff] px-8 text-[16px] font-semibold text-white">
+          <LeadButton kind="consult" source="page" className="inline-flex h-[60px] min-w-[290px] items-center justify-center rounded-full bg-[#252dff] px-8 text-[16px] font-semibold text-white">
             Получить консультацию
           </LeadButton>
         </div>

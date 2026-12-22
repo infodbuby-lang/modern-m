@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MessengerWidget } from "@/components/messenger-widget";
+import { UtmCapture } from "@/components/utm-capture";
 import { company, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ru" className={`${tildaSans.variable} h-full antialiased`}>
       <body className="min-h-full bg-white text-[#270d47]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <UtmCapture />
         <Header />
         <main>{children}</main>
         <Footer />
