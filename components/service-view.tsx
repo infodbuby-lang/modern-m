@@ -29,7 +29,13 @@ export function ServiceView({ service }: { service: ServicePage }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageCover image={visual?.cover ?? service.projectImage} title={service.h1} lead={service.lead} height="50vh" />
+      <PageCover
+        image={visual?.cover ?? service.projectImage}
+        title={service.h1}
+        lead={service.lead}
+        height="50vh"
+        video={service.path === "/osveshenie"}
+      />
 
       <section className="bg-white">
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 py-[60px] md:grid-cols-2">

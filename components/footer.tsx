@@ -10,7 +10,7 @@ export function Footer() {
         <p className="absolute top-[283px] left-[35px] w-[330px] text-[17px]">Современные электротехнические решения</p>
         <p className="absolute top-[52px] left-[646px] text-[22px] font-semibold">Страницы</p>
         <Link href="/" className="absolute top-[122px] left-[646px] text-[17px] hover:text-[#252dff]">Главная</Link>
-        <Link href="/vse-uslugi" className="absolute top-[158px] left-[646px] text-[17px] hover:text-[#252dff]">Услуги</Link>
+        <Link href="/montazhelectro" className="absolute top-[158px] left-[646px] text-[17px] hover:text-[#252dff]">Услуги</Link>
         <Link href="/portfolio" className="absolute top-[195px] left-[646px] text-[17px] hover:text-[#252dff]">Портфолио</Link>
         <Link href="/contacts" className="absolute top-[232px] left-[646px] text-[17px] hover:text-[#252dff]">Контакты</Link>
         <p className="absolute top-[53px] left-[923px] text-[22px] font-semibold">Контакты</p>
@@ -27,7 +27,7 @@ export function Footer() {
           <p className="text-[22px] font-semibold">Страницы</p>
           <ul className="mt-3 space-y-2">
             <li><Link href="/">Главная</Link></li>
-            <li><Link href="/vse-uslugi">Услуги</Link></li>
+            <li><Link href="/montazhelectro">Услуги</Link></li>
             <li><Link href="/portfolio">Портфолио</Link></li>
             <li><Link href="/contacts">Контакты</Link></li>
           </ul>

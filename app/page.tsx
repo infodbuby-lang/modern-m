@@ -4,10 +4,13 @@ import { catalog, certificates, company, pageMetadata, pages, reasonsHome, revie
 
 export const metadata = pageMetadata(pages.home);
 
+const industrial = catalog.find((item) => item.href === "/montazhelectro");
+const charging = catalog.find((item) => item.href === "/electrozapravka");
+
 const cards = [
   { ...catalog[0], image: "/media/card-light.webp", alt: "Освещение фасада BELEXPO" },
-  { ...catalog[1], image: "/media/card-electro.webp", alt: "Сборка электрощита" },
-  { ...catalog[2], image: "/media/card-ev.webp", alt: "Зарядные станции для электромобилей" },
+  { ...industrial!, image: "/media/card-electro.webp", alt: "Сборка электрощита" },
+  { ...charging!, image: "/media/card-ev.webp", alt: "Зарядные станции для электромобилей" },
 ];
 
 const works = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({

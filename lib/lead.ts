@@ -2,7 +2,7 @@ export const TILDA_PROJECT = "12604699";
 
 const pageForms: Record<string, { block: string; form: string }> = {
   "/osveshenie": { block: "rec973747441", form: "Освещение" },
-  "/electromontazh": { block: "rec973748986", form: "Главная" },
+  "/montazhelectro": { block: "rec973748986", form: "Главная" },
   "/electrozapravka": { block: "rec973745846", form: "Главная" },
   "/automation": { block: "rec973750091", form: "Главная" },
   "/zazemlenie": { block: "rec973751191", form: "Главная" },

@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-4 text-[#5c5470]">Такого адреса на сайте нет. Вернитесь на главную или откройте список услуг.</p>
       <div className="mt-6 flex gap-4 text-sm font-medium">
         <Link href="/" className="text-[#262eff]">Главная</Link>
-        <Link href="/vse-uslugi" className="text-[#262eff]">Услуги</Link>
+        <Link href="/montazhelectro" className="text-[#262eff]">Услуги</Link>
         <Link href="/contacts" className="text-[#262eff]">Контакты</Link>
       </div>
     </section>

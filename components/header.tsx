@@ -5,7 +5,7 @@ import { useState } from "react";
 import { LeadButton } from "@/components/lead-button";
 const menuServices = [
   { href: "/osveshenie", title: "Освещение" },
-  { href: "/electromontazh", title: "Электромонтаж" },
+  { href: "/montazhelectro", title: "Электромонтаж" },
   { href: "/electrozapravka", title: "Электрозаправки" },
   { href: "/automation", title: "Автоматизация" },
   { href: "/zazemlenie", title: "Заземление" },
@@ -36,7 +36,7 @@ export function Header() {
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Основное меню">
             <Link href="/" className="text-[16px] font-semibold text-[#270d47]">Главная</Link>
             <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
-              <Link href="/vse-uslugi" className="inline-flex items-center gap-1 text-[16px] font-semibold text-[#270d47]">
+              <Link href="/montazhelectro" className="inline-flex items-center gap-1 text-[16px] font-semibold text-[#270d47]">
                 Услуги <span aria-hidden className="text-[10px]">▼</span>
               </Link>
               {servicesOpen ? (
@@ -73,7 +73,7 @@ export function Header() {
         {open ? (
           <nav className="border-t border-[#f0eef3] px-4 py-3 lg:hidden" aria-label="Мобильное меню">
             <Link href="/" className="block py-2 text-sm" onClick={() => setOpen(false)}>Главная</Link>
-            <p className="pt-2 text-xs text-[#5c5470]">Услуги</p>
+            <Link href="/montazhelectro" className="block pt-2 text-xs text-[#5c5470]" onClick={() => setOpen(false)}>Услуги</Link>
             {menuServices.map((item) => (
               <Link key={item.href} href={item.href} className="block py-2 pl-3 text-sm" onClick={() => setOpen(false)}>
                 {item.title}

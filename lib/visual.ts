@@ -4,11 +4,6 @@ export const serviceVisual: Record<string, { cover: string; feature: string; ico
     feature: "/media/features/osveshenie.webp",
     icons: ["group_team_people", "key_full_construction", "electricity_plug", "treaty", "e-mail_email_contact"],
   },
-  "/electromontazh": {
-    cover: "/media/covers/electromontazh.webp",
-    feature: "/media/features/electromontazh.webp",
-    icons: ["watch_clock_time", "key_full_construction", "site_code_coding", "4wed_heart", "coins_money_benefit_cost"],
-  },
   "/electrozapravka": {
     cover: "/media/covers/electrozapravka.webp",
     feature: "/media/features/electrozapravka.webp",
